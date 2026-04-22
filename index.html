@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BTCF Career Fair — Volunteer Sign-Up</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #F5F5F3;
+      color: #1a1a1a;
+      min-height: 100vh;
+      padding: 2rem 1rem 4rem;
+    }
+
+    .page {
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .header {
+      text-align: center;
+      margin-bottom: 2rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid #E0DED7;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1e40af;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 14px;
+      border-radius: 20px;
+      margin-bottom: 14px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .header h1 {
+      font-size: 24px;
+      font-weight: 600;
+      color: #111;
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+
+    .header p {
+      font-size: 14px;
+      color: #666;
+      line-height: 1.6;
+    }
+
+    /* Event details strip */
+    .event-details {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 1.75rem;
+    }
+
+    .detail-card {
+      background: #fff;
+      border: 1px solid #E0DED7;
+      border-radius: 10px;
+      padding: 12px 14px;
+      text-align: center;
+    }
+
+    .detail-card .label {
+      font-size: 11px;
+      color: #999;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .detail-card .value {
+      font-size: 13px;
+      font-weight: 600;
+      color: #111;
+    }
+
+    /* Note box */
+    .note-box {
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 1.75rem;
+      font-size: 13px;
+      color: #78350f;
+      line-height: 1.6;
+    }
+
+    /* Section title */
+    .section-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: #888;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 12px;
+    }
+
+    /* Role cards */
+    .roles-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 1.75rem;
+    }
+
+    .role-card {
+      background: #fff;
+      border: 1.5px solid #E0DED7;
+      border-radius: 12px;
+      padding: 14px 16px;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+      user-select: none;
+    }
+
+    .role-card:hover {
+      border-color: #93c5fd;
+    }
+
+    .role-card.selected {
+      border-color: #2563eb;
+      background: #eff6ff;
+    }
+
+    .role-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .role-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .role-icon.parking  { background: #d1fae5; }
+    .role-icon.checkin  { background: #dbeafe; }
+    .role-icon.setup    { background: #fef3c7; }
+    .role-icon.floater  { background: #fce7f3; }
+
+    .role-info { flex: 1; }
+
+    .role-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: #111;
+      margin-bottom: 2px;
+    }
+
+    .role-spots {
+      font-size: 12px;
+      color: #2563eb;
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+
+    .role-desc {
+      font-size: 12px;
+      color: #666;
+      line-height: 1.5;
+    }
+
+    .check-indicator {
+      width: 18px;
+      height: 18px;
+      border-radius: 4px;
+      border: 1.5px solid #ccc;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .role-card.selected .check-indicator {
+      background: #2563eb;
+      border-color: #2563eb;
+    }
+
+    .check-indicator svg { display: none; }
+    .role-card.selected .check-indicator svg { display: block; }
+
+    /* Form */
+    .form-section {
+      background: #fff;
+      border: 1px solid #E0DED7;
+      border-radius: 12px;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group:last-child { margin-bottom: 0; }
+
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #555;
+      margin-bottom: 6px;
+      letter-spacing: 0.02em;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 14px;
+      color: #111;
+      background: #fafaf9;
+      border: 1px solid #D0CEC7;
+      border-radius: 8px;
+      padding: 10px 12px;
+      outline: none;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: #2563eb;
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 80px;
+      line-height: 1.5;
+    }
+
+    select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23888' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      background-color: #fafaf9;
+      padding-right: 32px;
+    }
+
+    /* Errors */
+    .required { color: #dc2626; }
+
+    .error-msg {
+      font-size: 12px;
+      color: #dc2626;
+      margin-top: 4px;
+      display: none;
+    }
+
+    .field-error input,
+    .field-error select,
+    .field-error textarea {
+      border-color: #dc2626;
+    }
+
+    .field-error .error-msg { display: block; }
+
+    .role-error {
+      font-size: 13px;
+      color: #dc2626;
+      margin-bottom: 10px;
+      display: none;
+    }
+
+    /* Submit button */
+    .submit-btn {
+      width: 100%;
+      padding: 14px;
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.15s, transform 0.1s;
+      letter-spacing: 0.01em;
+    }
+
+    .submit-btn:hover { background: #1d4ed8; }
+    .submit-btn:active { transform: scale(0.99); }
+
+    /* Success state */
+    .success-state {
+      display: none;
+      text-align: center;
+      padding: 4rem 1.5rem;
+      background: #fff;
+      border: 1px solid #E0DED7;
+      border-radius: 16px;
+    }
+
+    .success-state.shown { display: block; }
+    .form-state.hidden { display: none; }
+
+    .success-icon {
+      width: 64px;
+      height: 64px;
+      background: #d1fae5;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.25rem;
+      font-size: 28px;
+    }
+
+    .success-state h2 {
+      font-size: 22px;
+      font-weight: 600;
+      color: #111;
+      margin-bottom: 10px;
+    }
+
+    .success-state p {
+      font-size: 14px;
+      color: #666;
+      line-height: 1.7;
+      margin-bottom: 1.75rem;
+    }
+
+    .another-btn {
+      padding: 10px 28px;
+      background: transparent;
+      border: 1.5px solid #D0CEC7;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 14px;
+      color: #333;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .another-btn:hover { background: #f5f5f3; }
+
+    @media (max-width: 520px) {
+      .roles-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .event-details { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <div class="form-state" id="formState">
+
+      <div class="header">
+        <div class="badge">Boys Town Central Florida</div>
+        <h1>3rd Annual Youth Career Fair<br>Volunteer Sign-Up</h1>
+        <p>Saturday, April 26 &nbsp;·&nbsp; 11:00 AM – 2:00 PM &nbsp;·&nbsp; Campus at Flanagan Ln</p>
+      </div>
+
+      <div class="event-details">
+        <div class="detail-card">
+          <div class="label">Date</div>
+          <div class="value">Saturday, Apr 26</div>
+        </div>
+        <div class="detail-card">
+          <div class="label">Event hours</div>
+          <div class="value">11:00 AM – 2:00 PM</div>
+        </div>
+        <div class="detail-card">
+          <div class="label">Vendors expected</div>
+          <div class="value">~20 vendors</div>
+        </div>
+      </div>
+
+      <div class="note-box">
+        ⚠️ Early setup help needed from <strong>8:00 AM</strong>. Tent, tables &amp; chairs arrive at 9:30 AM. Direct care staff must remain with their youth at all times. Youth should come in business casual attire.
+      </div>
+
+      <div class="section-title">Select your volunteer role(s) <span class="required">*</span></div>
+      <div class="role-error" id="roleError">Please select at least one role.</div>
+
+      <div class="roles-grid">
+
+        <div class="role-card" id="card-parking" onclick="toggleRole('parking')">
+          <div class="role-header">
+            <div class="role-icon parking">🅿️</div>
+            <div class="role-info">
+              <div class="role-name">Parking</div>
+              <div class="role-spots">4 spots needed</div>
+              <div class="role-desc">2 directing in the grass lot, 2 at Flanagan Ln stop sign for vendor drop-off.</div>
+            </div>
+            <div class="check-indicator">
+              <svg width="10" height="8" viewBox="0 0 10 8" fill="none">
+                <path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="role-card" id="card-checkin" onclick="toggleRole('checkin')">
+          <div class="role-header">
+            <div class="role-icon checkin">📋</div>
+            <div class="role-info">
+              <div class="role-name">Check-in</div>
+              <div class="role-spots">2 spots needed</div>
+              <div class="role-desc">At Overlook driveway BTCF tents. 1 checking in vendors/handing out bags, 1 at raffle table.</div>
+            </div>
+            <div class="check-indicator">
+              <svg width="10" height="8" viewBox="0 0 10 8" fill="none">
+                <path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="role-card" id="card-setup" onclick="toggleRole('setup')">
+          <div class="role-header">
+            <div class="role-icon setup">🔧</div>
+            <div class="role-info">
+              <div class="role-name">Early set-up</div>
+              <div class="role-spots">2+ spots needed</div>
+              <div class="role-desc">Arrive by 8:00 AM to help finish setup before Davis arrives with equipment at 9:30 AM.</div>
+            </div>
+            <div class="check-indicator">
+              <svg width="10" height="8" viewBox="0 0 10 8" fill="none">
+                <path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="role-card" id="card-floater" onclick="toggleRole('floater')">
+          <div class="role-header">
+            <div class="role-icon floater">👁️</div>
+            <div class="role-info">
+              <div class="role-name">General floater</div>
+              <div class="role-spots">2 spots needed</div>
+              <div class="role-desc">Supervisors/admin keeping an eye on foot traffic and supporting as needed throughout the event.</div>
+            </div>
+            <div class="check-indicator">
+              <svg width="10" height="8" viewBox="0 0 10 8" fill="none">
+                <path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="section-title">Your information</div>
+      <div class="form-section">
+
+        <div class="form-row">
+          <div class="form-group" id="fg-first">
+            <label for="firstName">First name <span class="required">*</span></label>
+            <input type="text" id="firstName" placeholder="First name" autocomplete="given-name">
+            <div class="error-msg">Required</div>
+          </div>
+          <div class="form-group" id="fg-last">
+            <label for="lastName">Last name <span class="required">*</span></label>
+            <input type="text" id="lastName" placeholder="Last name" autocomplete="family-name">
+            <div class="error-msg">Required</div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group" id="fg-email">
+            <label for="email">Email <span class="required">*</span></label>
+            <input type="email" id="email" placeholder="you@example.com" autocomplete="email">
+            <div class="error-msg">Valid email required</div>
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone number</label>
+            <input type="tel" id="phone" placeholder="(xxx) xxx-xxxx" autocomplete="tel">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group" id="fg-staffrole">
+            <label for="staffRole">Staff role / title <span class="required">*</span></label>
+            <select id="staffRole">
+              <option value="">Select your role...</option>
+              <option>Direct care staff</option>
+              <option>Supervisor</option>
+              <option>On-call staff</option>
+              <option>Admin / Office</option>
+              <option>Other</option>
+            </select>
+            <div class="error-msg">Required</div>
+          </div>
+          <div class="form-group">
+            <label for="arrival">Arrival time</label>
+            <select id="arrival">
+              <option value="">Select arrival time...</option>
+              <option value="8am">8:00 AM (early setup)</option>
+              <option value="930am">9:30 AM (setup continues)</option>
+              <option value="10am">10:00 AM</option>
+              <option value="1030am">10:30 AM</option>
+              <option value="11am">11:00 AM (event start)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="notes">Additional notes or questions</label>
+          <textarea id="notes" placeholder="Anything else we should know?"></textarea>
+        </div>
+
+      </div>
+
+      <button class="submit-btn" onclick="submitForm()">Submit volunteer sign-up</button>
+
+    </div>
+
+    <div class="success-state" id="successState">
+      <div class="success-icon">✓</div>
+      <h2>You're signed up!</h2>
+      <p>Thanks for volunteering at the 3rd Annual Youth Career Fair.<br>We'll be in touch with any additional details before Saturday.</p>
+      <button class="another-btn" onclick="resetForm()">Submit another response</button>
+    </div>
+
+  </div>
+
+  <script>
+    const selectedRoles = new Set();
+
+    function toggleRole(role) {
+      const card = document.getElementById('card-' + role);
+      if (selectedRoles.has(role)) {
+        selectedRoles.delete(role);
+        card.classList.remove('selected');
+      } else {
+        selectedRoles.add(role);
+        card.classList.add('selected');
+      }
+      if (selectedRoles.size > 0) {
+        document.getElementById('roleError').style.display = 'none';
+      }
+    }
+
+    function setError(groupId, hasError) {
+      const fg = document.getElementById('fg-' + groupId);
+      if (fg) fg.classList.toggle('field-error', hasError);
+      return !hasError;
+    }
+
+    function submitForm() {
+      let valid = true;
+
+      if (selectedRoles.size === 0) {
+        document.getElementById('roleError').style.display = 'block';
+        valid = false;
+      }
+
+      const first = document.getElementById('firstName').value.trim();
+      if (!setError('first', first.length === 0)) valid = false;
+
+      const last = document.getElementById('lastName').value.trim();
+      if (!setError('last', last.length === 0)) valid = false;
+
+      const email = document.getElementById('email').value.trim();
+      const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      if (!setError('email', !emailOk)) valid = false;
+
+      const staffRole = document.getElementById('staffRole').value;
+      if (!setError('staffrole', staffRole.length === 0)) valid = false;
+
+      if (!valid) return;
+
+      document.getElementById('formState').classList.add('hidden');
+      document.getElementById('successState').classList.add('shown');
+    }
+
+    function resetForm() {
+      selectedRoles.clear();
+      document.querySelectorAll('.role-card').forEach(c => c.classList.remove('selected'));
+      ['firstName','lastName','email','phone','staffRole','arrival','notes'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+      document.querySelectorAll('.field-error').forEach(el => el.classList.remove('field-error'));
+      document.getElementById('roleError').style.display = 'none';
+      document.getElementById('formState').classList.remove('hidden');
+      document.getElementById('successState').classList.remove('shown');
+    }
+  </script>
+
+</body>
+</html>
